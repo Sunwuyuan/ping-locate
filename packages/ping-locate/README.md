@@ -1,6 +1,6 @@
 # ping-locate
 
-无框架依赖的浏览器 ESM 包。使用 `npm install ping-locate` 安装，或下载 [GitHub Release](https://github.com/Sunwuyuan/roughly-here/releases) 中的 tgz 文件本地安装。请在用户主动点击后调用 `measure`。
+无框架依赖的浏览器 ESM 包。使用 `npm install ping-locate` 安装，或下载 [GitHub Release](https://github.com/Sunwuyuan/ping-locate/releases) 中的 tgz 文件本地安装。请在用户主动点击后调用 `measure`。
 
 ```js
 import { measure } from 'ping-locate'
