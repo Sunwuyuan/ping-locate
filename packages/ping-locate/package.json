@@ -1,0 +1,18 @@
+{
+  "name": "ping-locate",
+  "description": "Estimate geographic location in the browser from network round-trip times",
+  "license": "MIT",
+  "homepage": "https://github.com/Sunwuyuan/roughly-here/tree/main/packages/ping-locate",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Sunwuyuan/roughly-here.git",
+    "directory": "packages/ping-locate"
+  },
+  "publishConfig": { "access": "public", "registry": "https://registry.npmjs.org/" },
+  "version": "0.1.0",
+  "type": "module",
+  "exports": "./index.js",
+  "files": [
+    "*.js"
+  ]
+}

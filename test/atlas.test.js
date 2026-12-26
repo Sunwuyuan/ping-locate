@@ -6,7 +6,7 @@ import {
   distance,
   estimate,
   mergeSamples,
-} from "latency-atlas";
+} from "ping-locate";
 
 // Outputs of the reference solver on noiseless synthetic regional probes.
 for (const [lat, lon, y, x, radius] of [

@@ -13,7 +13,7 @@
   "dependencies": {
     "@mdi/js": "^7.4.47",
     "d3-geo": "^3.1.1",
-    "latency-atlas": "0.1.0",
+    "ping-locate": "file:packages/ping-locate",
     "topojson-client": "^3.1.0",
     "vue": "^3.5.0",
     "vuetify": "^3.10.0",

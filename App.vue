@@ -13,7 +13,7 @@ import {
   mdiEarth,
   mdiRestore,
 } from "@mdi/js";
-import { measure, distance, nodes } from "latency-atlas";
+import { measure, distance, nodes } from "ping-locate";
 import Globe from "./Globe.vue";
 const globe = ref(),
   about = ref(false),

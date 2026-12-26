@@ -1,12 +1,29 @@
 # Roughly Here 中文实验版
 
-[在线体验](https://roughly-here-9ky.pages.dev) · [JS 库接口](packages/latency-atlas/README.md)
+[在线体验](https://roughly-here-9ky.pages.dev) · [ping-locate 接口](packages/ping-locate/README.md) · [版本下载](https://github.com/Sunwuyuan/roughly-here/releases)
 
 原创代码按 [MIT](LICENSE) 开源。第三方数据 `cables.json`、`cities.json`、`endpoints.js`、`places.js` 和 `grid.js` 保留原有权利及许可，详见下文。
 
 使用 Node.js 22.12+，运行 `npm ci` 和 `npm run dev`。`npm test` 运行离线测试，`npm run build` 输出 `dist/`。推送到 `Sunwuyuan/roughly-here` 的 `main` 分支后，Cloudflare 的 `wuyuan` 账户会自动测试、构建并发布到 Pages 项目 `roughly-here`。
 
-`packages/latency-atlas` 是独立的 ESM 工作区。`App.vue` 调用它并处理界面状态、可选 GPS 比对和剪贴板操作。`Globe.vue` 使用 D3 正射投影绘制可旋转地球、海缆、节点和估算热区。连线表示大圆弧，不能据此推断真实路由。
+`packages/ping-locate` 是独立的 ESM 工作区。`App.vue` 调用它并处理界面状态、可选 GPS 比对和剪贴板操作。`Globe.vue` 使用 D3 正射投影绘制可旋转地球、海缆、节点和估算热区。连线表示大圆弧，不能据此推断真实路由。
+
+## 发布 ping-locate
+
+首次发布时，在仓库根目录运行 `npm login`，按提示登录并完成双因素验证。确认 `npm whoami` 显示了正确的账号，再运行 `npm publish -w ping-locate --access public`。
+
+进入 [npm 包设置](https://www.npmjs.com/package/ping-locate/access)，在 Trusted Publisher 中选择 GitHub Actions。填写用户 `Sunwuyuan`、仓库 `roughly-here`、文件名 `release.yml`，环境留空，允许 `npm publish`。根据 [npm 文档](https://docs.npmjs.com/trusted-publishers/)，新配置需要在两天内首次成功发布，建议在准备好下一个版本时配置。
+
+后续在仓库根目录执行以下命令。按改动规模把 `patch` 换为 `minor` 或 `major`。
+
+```sh
+npm version patch -w ping-locate --no-git-tag-version
+git add packages/ping-locate/package.json package-lock.json
+git commit -m 'Bump ping-locate version'
+git push origin main
+```
+
+Actions 会验证稳定版本号、运行测试和构建、创建 `vX.Y.Z` 标签与 GitHub Release，并附上 npm 安装包。npm 上已有该包时会用 OIDC 发布新版本。如果授权失败，修正配置后从 Actions 重跑失败的工作流。已发布的版本会跳过，已有标签不会移动。
 
 ## 数据与验证
 

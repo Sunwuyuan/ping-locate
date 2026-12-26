@@ -12,7 +12,7 @@ import { feature, mesh } from "topojson-client";
 import world from "world-atlas/countries-50m.json";
 import coarse from "world-atlas/land-110m.json";
 import cities from "./cities.json";
-import { nodes, logLikelihood } from "latency-atlas";
+import { nodes, logLikelihood } from "ping-locate";
 import cableData from "./cables.json";
 const cables = cableData.cables.map((c) => ({
   name: c.name || "海底光缆",

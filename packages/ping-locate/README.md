@@ -1,9 +1,9 @@
-# latency-atlas
+# ping-locate
 
-无框架依赖的浏览器 ESM 包。运行 `npm pack -w latency-atlas` 后，可在其他项目中安装生成的 tgz 文件。
+无框架依赖的浏览器 ESM 包。使用 `npm install ping-locate` 安装，或下载 [GitHub Release](https://github.com/Sunwuyuan/roughly-here/releases) 中的 tgz 文件本地安装。请在用户主动点击后调用 `measure`。
 
 ```js
-import { measure, estimate, distance } from 'latency-atlas'
+import { measure } from 'ping-locate'
 
 const controller = new AbortController()
 const { position, samples, replies } = await measure({
@@ -22,3 +22,5 @@ if (position) console.log(position.lat, position.lon, position.radiusKm)
 默认分三批选择 18、24、14 个节点，预热后保留最低往返延迟，最后复测 8 个节点。传播距离上限取每毫秒 100 公里加机房位置误差。求解器在可行网格上拟合本地延迟和 1.2 至 2.2 的绕行系数，降低慢速异常值的权重，再结合陆地与人口权重细化估计。VPN、代理和网络路由可使结果偏离设备位置。
 
 模型和节点信息参考 [Roughly Here](https://roughlyhere.com/) 的公开浏览器版本，地理权重来自其 network.json 和 people.json，城市数据来自 Natural Earth。
+
+MIT 许可证适用于原创代码。第三方数据 endpoints.js、grid.js、places.js 保留原有权利及许可。
