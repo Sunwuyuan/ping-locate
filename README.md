@@ -1,10 +1,10 @@
 # Roughly Here 中文实验版
 
-[在线体验](https://roughly-here-6j6.pages.dev) · [JS 库接口](packages/latency-atlas/README.md)
+[在线体验](https://roughly-here-9ky.pages.dev) · [JS 库接口](packages/latency-atlas/README.md)
 
 原创代码按 [MIT](LICENSE) 开源。第三方数据 `cables.json`、`cities.json`、`endpoints.js`、`places.js` 和 `grid.js` 保留原有权利及许可，详见下文。
 
-使用 Node.js 22.12+，运行 `npm ci` 和 `npm run dev`。`npm test` 运行离线测试，`npm run build` 输出 `dist/`。部署使用 `npx wrangler@4 pages deploy dist --project-name roughly-here --branch main`。
+使用 Node.js 22.12+，运行 `npm ci` 和 `npm run dev`。`npm test` 运行离线测试，`npm run build` 输出 `dist/`。推送到 `Sunwuyuan/roughly-here` 的 `main` 分支后，Cloudflare 的 `wuyuan` 账户会自动测试、构建并发布到 Pages 项目 `roughly-here`。
 
 `packages/latency-atlas` 是独立的 ESM 工作区。`App.vue` 调用它并处理界面状态、可选 GPS 比对和剪贴板操作。`Globe.vue` 使用 D3 正射投影绘制可旋转地球、海缆、节点和估算热区。连线表示大圆弧，不能据此推断真实路由。
 
