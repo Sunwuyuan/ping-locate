@@ -5,7 +5,7 @@
 ## Integration
 
 - [Agent guide](https://where.wuyuan.dev/agents.md): API contract, cancellation, failure cases and offline verification.
-- [Agent prompt](https://where.wuyuan.dev/agents): Copyable Chinese integration prompt.
+- [Agent prompt](https://where.wuyuan.dev/agents): Copyable English integration prompt.
 - [API reference](https://where.wuyuan.dev/docs): JavaScript, CommonJS and CDN examples.
 - [npm package](https://www.npmjs.com/package/ping-locate): Published releases.
 - [Type declarations](https://raw.githubusercontent.com/Sunwuyuan/ping-locate/main/packages/ping-locate/index.d.ts): TypeScript API.
