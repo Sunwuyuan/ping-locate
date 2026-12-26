@@ -262,20 +262,6 @@ nav {
   border-block: 1px dashed #d9d9d2;
   padding-inline: 5%;
 }
-.readout::before,
-.readout::after {
-  content: "+";
-  font: 16px var(--mono);
-  position: absolute;
-  color: #aaa;
-  top: -12px;
-}
-.readout::before {
-  left: -5px;
-}
-.readout::after {
-  right: -5px;
-}
 .readout .v-progress-linear {
   position: absolute;
   inset: 0 0 auto;
@@ -301,7 +287,7 @@ nav {
   color: #be400f;
 }
 .integration {
-  margin: 60px 5% 0;
+  margin: 0 5%;
   border-top: 1px dashed var(--line);
   padding: 56px 3% 0;
   display: grid;
@@ -459,11 +445,8 @@ pre code {
 .comment {
   color: #b7b7b4;
 }
-.privacy {
-  text-align: center;
-  color: var(--muted);
-  font-size: 14px;
-  margin: 22px auto 0;
+.readout ~ .integration {
+  border-top: 0;
 }
 .home {
   padding-bottom: 72px;
@@ -704,11 +687,7 @@ body:has(.map) {
   .readout strong {
     font-size: 13px;
   }
-  .privacy {
-    padding: 0 12px;
-  }
   .integration {
-    margin-top: 36px;
     padding: 32px 0 0;
   }
   .links {
@@ -744,9 +723,6 @@ body:has(.map) {
   pre {
     padding: 18px 16px;
     font-size: 12px;
-  }
-  .privacy {
-    font-size: 14px;
   }
   .home {
     padding-bottom: 48px;

@@ -16,7 +16,6 @@ import {
   mdiArrowExpand,
 } from "@mdi/js";
 import { measure, nodes, distance } from "ping-locate";
-import { version } from "ping-locate/package.json";
 import CodePanel from "./CodePanel.vue";
 import MiniGlobe from "./MiniGlobe.vue";
 import AgentPrompt from "./AgentPrompt.vue";
@@ -190,7 +189,6 @@ onUnmounted(() => {
     <main v-else class="wrap home">
       <section class="hero">
         <div class="intro">
-          <div class="eyebrow">PING-LOCATE / V{{ version }}</div>
           <h1 v-if="result && position">
             你可能在<br /><span>{{ position.city?.name || "估算点" }}</span
             >附近
@@ -205,8 +203,7 @@ onUnmounted(() => {
             {{ position.delayMs.toFixed(1) }} ms。代理和网络绕行会影响结果。
           </p>
           <p v-else>
-            测量浏览器与全球节点之间的往返时间。<br />无需 GPS，也不查询 IP
-            归属地。
+            从全球 {{ nodes.length }} 个节点中选取一组测速。<br />无需 GPS，也不查询 IP 归属地。
           </p>
           <div class="actions">
             <v-btn
@@ -278,7 +275,7 @@ onUnmounted(() => {
           </button>
         </div>
       </section>
-      <section class="readout" :class="{ running }">
+      <section v-if="running || result" class="readout" :class="{ running }">
         <v-progress-linear
           v-if="running"
           height="2"
@@ -289,10 +286,8 @@ onUnmounted(() => {
           <small>测量状态</small><strong role="status">{{ status }}</strong>
         </div>
         <div>
-          <small>{{ running || result ? "响应节点" : "候选节点" }}</small
-          ><strong>{{
-            result?.replies ?? (running ? samples.length : nodes.length)
-          }}</strong>
+          <small>响应节点</small>
+          <strong>{{ result?.replies ?? samples.length }}</strong>
         </div>
         <div>
           <small>最短往返时间</small
@@ -358,14 +353,10 @@ onUnmounted(() => {
           </table>
         </details>
       </div>
-      <p class="privacy">
-        点击测量后，所选节点会看到你的出口 IP。估算结果仅保留在当前页面。
-      </p>
       <section class="integration">
         <div>
-          <div class="eyebrow">JAVASCRIPT API</div>
-          <h2>在项目中使用</h2>
-          <p>安装 ping-locate，调用 locate() 获取参考城市、坐标和估算半径。</p>
+          <h2>接入 ping-locate</h2>
+          <p>调用 locate() 获取参考城市、坐标和估算半径。</p>
           <a href="/docs">查看调用文档 →</a>
         </div>
         <CodePanel :code="code" :label="tab"
