@@ -44,6 +44,8 @@ jobs:
       - run: npm test
       - run: npm run build
       - run: npm pack -w ping-locate
+      - run: node scripts/check-bundle.mjs
+      - run: npx tsc --noEmit --strict --module nodenext --target es2022 packages/ping-locate/index.d.ts
       - name: Create GitHub release and tag
         env:
           GH_TOKEN: ${{ github.token }}
@@ -83,5 +85,10 @@ jobs:
           node-version: 24
           registry-url: https://registry.npmjs.org
           package-manager-cache: false
-      - run: npm publish --access public --ignore-scripts
-        working-directory: packages/ping-locate
+      - name: Publish the tested release archive
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version=$(node -p "require('./packages/ping-locate/package.json').version")
+          gh release download "v$version" --pattern "ping-locate-$version.tgz"
+          npm publish "./ping-locate-$version.tgz" --access public --ignore-scripts

@@ -22,7 +22,9 @@ export function mergeSamples(...runs) {
       ![s.lat, s.lon, s.ms].every(Number.isFinite) ||
       Math.abs(s.lat) > 90 ||
       Math.abs(s.lon) > 180 ||
-      s.ms <= 0
+      s.ms <= 0 ||
+      !Number.isFinite(s.uncertaintyKm ?? 0) ||
+      (s.uncertaintyKm ?? 0) < 0
     )
       continue;
     if (!best.has(s.id) || best.get(s.id).ms > s.ms)
@@ -31,11 +33,15 @@ export function mergeSamples(...runs) {
   return [...best.values()].sort((a, b) => a.ms - b.ms);
 }
 
-const land = Uint8Array.from(atob(mask), (c) => c.charCodeAt(0)),
+const decode = (s) =>
+  typeof atob === "function"
+    ? atob(s)
+    : globalThis.Buffer.from(s, "base64").toString("latin1");
+const land = Uint8Array.from(decode(mask), (c) => c.charCodeAt(0)),
   population = new Uint8Array(720 * 360);
 let offset = 0,
   skip = false;
-for (const c of atob(density)) {
+for (const c of decode(density)) {
   const n = c.charCodeAt(0);
   if (skip) {
     offset += n;

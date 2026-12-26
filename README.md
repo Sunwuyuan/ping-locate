@@ -1,18 +1,27 @@
-# Roughly Here 中文实验版
+# Ping Locate
 
-[在线体验](https://roughly-here-9ky.pages.dev) · [ping-locate 接口](packages/ping-locate/README.md) · [版本下载](https://github.com/Sunwuyuan/roughly-here/releases)
+[在线体验](https://where.wuyuan.dev) · [ping-locate 接口](packages/ping-locate/README.md) · [版本下载](https://github.com/Sunwuyuan/ping-locate/releases)
+
+输入 `npm install ping-locate` 安装。建议在用户点击时执行测量。完整示例见[调用文档](https://where.wuyuan.dev/docs)。
+
+```js
+import { locate } from 'ping-locate'
+
+const point = await locate()
+console.log(point?.city ?? '无法估算')
+```
 
 原创代码按 [MIT](LICENSE) 开源。第三方数据 `cables.json`、`cities.json`、`endpoints.js`、`places.js` 和 `grid.js` 保留原有权利及许可，详见下文。
 
-使用 Node.js 22.12+，运行 `npm ci` 和 `npm run dev`。`npm test` 运行离线测试，`npm run build` 输出 `dist/`。推送到 `Sunwuyuan/roughly-here` 的 `main` 分支后，Cloudflare 的 `wuyuan` 账户会自动测试、构建并发布到 Pages 项目 `roughly-here`。
+使用 Node.js 22.12+，运行 `npm ci` 和 `npm run dev`。`npm test` 运行离线测试，`npm run build` 输出 `dist/`。推送到 `Sunwuyuan/ping-locate` 的 `main` 分支后，Cloudflare 的 `wuyuan` 账户会自动测试、构建并发布到 Pages 项目 `ping-locate`。
 
 `packages/ping-locate` 是独立的 ESM 工作区。`App.vue` 调用它并处理界面状态、可选 GPS 比对和剪贴板操作。`Globe.vue` 使用 D3 正射投影绘制可旋转地球、海缆、节点和估算热区。连线表示大圆弧，不能据此推断真实路由。
 
 ## 发布 ping-locate
 
-首次发布时，在仓库根目录运行 `npm login`，按提示登录并完成双因素验证。确认 `npm whoami` 显示了正确的账号，再运行 `npm publish -w ping-locate --access public`。
+仓库已配置 npm Trusted Publishing。发布工作流会打包 ESM、CommonJS、浏览器脚本和类型声明，并将同一个安装包上传到 GitHub Release 和 npm。
 
-进入 [npm 包设置](https://www.npmjs.com/package/ping-locate/access)，在 Trusted Publisher 中选择 GitHub Actions。填写用户 `Sunwuyuan`、仓库 `roughly-here`、文件名 `release.yml`，环境留空，允许 `npm publish`。根据 [npm 文档](https://docs.npmjs.com/trusted-publishers/)，新配置需要在两天内首次成功发布，建议在准备好下一个版本时配置。
+进入 [npm 包设置](https://www.npmjs.com/package/ping-locate/access)，在 Trusted Publisher 中选择 GitHub Actions。填写用户 `Sunwuyuan`、仓库 `ping-locate`、文件名 `release.yml`，环境留空，允许 `npm publish`。根据 [npm 文档](https://docs.npmjs.com/trusted-publishers/)，新配置需要在两天内首次成功发布，建议在准备好下一个版本时配置。
 
 后续在仓库根目录执行以下命令。按改动规模把 `patch` 换为 `minor` 或 `major`。
 

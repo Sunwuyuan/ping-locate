@@ -1,6 +1,35 @@
 # ping-locate
 
-无框架依赖的浏览器 ESM 包。使用 `npm install ping-locate` 安装，或下载 [GitHub Release](https://github.com/Sunwuyuan/ping-locate/releases) 中的 tgz 文件本地安装。请在用户主动点击后调用 `measure`。
+用网络往返时间估算位置。无运行时依赖，内置 TypeScript 声明。[在线测量](https://where.wuyuan.dev) · [调用文档](https://where.wuyuan.dev/docs) · [版本下载](https://github.com/Sunwuyuan/ping-locate/releases)
+
+```sh
+npm install ping-locate
+```
+
+请在用户主动点击后调用。`locate()` 成功时返回 `{city, lat, lon, radiusKm, replies}`，无法估算时返回 `null`。`city` 为最近的参考城市名称或 `null`。在服务器上运行时测得的是服务器自身的网络位置。
+
+```js
+import { locate } from 'ping-locate'
+
+const point = await locate()
+console.log(point?.city ?? '无法估算')
+```
+
+CommonJS 可用 `const { locate } = require('ping-locate')`。普通网页可直接加载浏览器脚本。
+
+```html
+<button id="start">测量位置</button>
+<script src="https://cdn.jsdelivr.net/npm/ping-locate@0.2.0/dist/ping-locate.min.js"></script>
+<script>
+  document.getElementById('start').onclick = async () => {
+    console.log(await PingLocate.locate())
+  }
+</script>
+```
+
+## 详细结果与进度
+
+`locate` 和 `measure` 共用配置。`maxDuration` 控制整轮网络测量时限，默认 30000 毫秒。到期会停止余下探测，使用已收集的样本计算。`measure` 额外提供 `timedOut`、`durationMs` 与 `reason`。失败原因包括 `timeout`、`insufficient` 和 `inconsistent`。主动取消会拒绝 Promise。在线调用需要 Fetch 和 AbortController，建议使用现代浏览器或 Node.js 18+。
 
 ```js
 import { measure } from 'ping-locate'
