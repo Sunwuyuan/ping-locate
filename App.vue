@@ -13,15 +13,19 @@ import {
   mdiClose,
   mdiPlus,
   mdiMinus,
-  mdiEarth,
+  mdiArrowExpand,
 } from "@mdi/js";
 import { measure, nodes, distance } from "ping-locate";
 import { version } from "ping-locate/package.json";
 import CodePanel from "./CodePanel.vue";
-import Network from "./Network.vue";
+import MiniGlobe from "./MiniGlobe.vue";
+import AgentPrompt from "./AgentPrompt.vue";
+const Agents = defineAsyncComponent(() => import("./Agents.vue"));
 const Globe = defineAsyncComponent(() => import("./Globe.vue"));
 const Docs = defineAsyncComponent(() => import("./Docs.vue"));
 const docs = location.pathname.replace(/\/$/, "") === "/docs";
+const agents = location.pathname.replace(/\/$/, "") === "/agents";
+if (agents) document.title = "Agent 接入指南 · Ping Locate";
 if (docs) document.title = "调用文档 · Ping Locate";
 const repo = "https://github.com/Sunwuyuan/ping-locate";
 const running = ref(false),
@@ -163,8 +167,11 @@ onUnmounted(() => {
           Ping Locate
         </a>
         <div class="links">
-          <a href="/" :aria-current="!docs ? 'page' : null">在线测量</a>
+          <a href="/" :aria-current="!docs && !agents ? 'page' : null"
+            >在线测量</a
+          >
           <a href="/docs" :aria-current="docs ? 'page' : null">调用文档</a>
+          <a href="/agents" :aria-current="agents ? 'page' : null">Agent</a>
         </div>
         <div class="external">
           <a :href="repo" aria-label="GitHub">
@@ -179,78 +186,129 @@ onUnmounted(() => {
       </nav>
     </header>
     <Docs v-if="docs" />
+    <Agents v-else-if="agents" />
     <main v-else class="wrap home">
       <section class="hero">
-        <div class="eyebrow">PING-LOCATE / V{{ version }}</div>
-        <h1 v-if="result && position">
-          你可能在
-          <span>{{ position.city?.name || "估算点" }}</span>
-          附近
-        </h1>
-        <h1 v-else>
-          用
-          <span>网络延迟</span>
-          估算你的位置
-        </h1>
-        <p v-if="error" role="alert">{{ error }}</p>
-        <p v-else-if="result && position">
-          半峰值半径约 {{ format(position.radiusKm) }}，本地延迟
-          {{ position.delayMs.toFixed(1) }} ms。代理和网络绕行会影响结果。
-        </p>
-        <p v-else>
-          浏览器测量全球节点的往返时间。无需 GPS，也不查询 IP 归属地。
-        </p>
-        <div class="actions">
-          <v-btn
-            variant="flat"
-            color="primary"
-            :append-icon="running ? mdiClose : mdiArrowRight"
-            @click="start"
+        <div class="intro">
+          <div class="eyebrow">PING-LOCATE / V{{ version }}</div>
+          <h1 v-if="result && position">
+            你可能在<br /><span>{{ position.city?.name || "估算点" }}</span
+            >附近
+          </h1>
+          <h1 v-else>
+            <b>用<span>网络延迟</span></b
+            ><br /><b>估算你的位置</b>
+          </h1>
+          <p v-if="error" role="alert">{{ error }}</p>
+          <p v-else-if="result && position">
+            半峰值半径约 {{ format(position.radiusKm) }}，本地延迟
+            {{ position.delayMs.toFixed(1) }} ms。代理和网络绕行会影响结果。
+          </p>
+          <p v-else>
+            测量浏览器与全球节点之间的往返时间。<br />无需 GPS，也不查询 IP
+            归属地。
+          </p>
+          <div class="actions">
+            <v-btn
+              variant="flat"
+              color="primary"
+              :append-icon="running ? mdiClose : mdiArrowRight"
+              @click="start"
+            >
+              {{
+                running ? "取消测量" : result || error ? "重新测量" : "开始测量"
+              }}
+            </v-btn>
+            <AgentPrompt />
+          </div>
+          <div class="agent-links">
+            <a href="/agents">Agent 文档 ↗</a><a href="/agents.md">Markdown</a
+            ><a href="/llms.txt">llms.txt</a>
+          </div>
+        </div>
+        <div class="orbital">
+          <svg class="traces" viewBox="0 0 600 440" aria-hidden="true">
+            <g
+              fill="none"
+              stroke="#deded8"
+              stroke-width="1"
+              stroke-dasharray="3 4"
+            >
+              <path d="M0 220H600M300 0V440" />
+              <ellipse
+                cx="300"
+                cy="220"
+                rx="275"
+                ry="85"
+                transform="rotate(-23 300 220)"
+              />
+              <ellipse
+                cx="300"
+                cy="220"
+                rx="258"
+                ry="106"
+                transform="rotate(31 300 220)"
+              />
+            </g>
+            <ellipse
+              class="signal"
+              fill="none"
+              stroke="#f35b22"
+              stroke-width="1.5"
+              stroke-dasharray="38 1200"
+              cx="300"
+              cy="220"
+              rx="275"
+              ry="85"
+              transform="rotate(-23 300 220)"
+            />
+          </svg>
+          <MiniGlobe
+            :position="position"
+            :samples="samples"
+            :running="running"
+          />
+          <button
+            class="expand"
+            aria-label="全屏查看地球"
+            title="全屏查看地球"
+            @click="mapOpen = true"
           >
-            {{
-              running ? "取消测量" : result || error ? "重新测量" : "开始测量"
-            }}
-          </v-btn>
-          <v-btn variant="outlined" href="/docs">查看调用文档</v-btn>
+            <v-icon :icon="mdiArrowExpand" size="20" />
+          </button>
         </div>
       </section>
-      <CodePanel :code="code" :label="tab">
-        <template #label>
-          <div class="tabs">
-            <button
-              v-for="name in ['JavaScript', 'JSON']"
-              :key="name"
-              :aria-pressed="tab === name"
-              @click="tab = name"
-            >
-              {{ name }}
-            </button>
-          </div>
-        </template>
-        <Network :samples="samples" :position="position" />
-        <template #bottom>
-          <v-progress-linear
-            v-if="running"
-            height="2"
-            color="primary"
-            :model-value="progress"
-          />
-          <div class="bar bottom">
-            <span role="status">
-              {{ status }} ·
-              {{
-                running || result
-                  ? `${result?.replies ?? samples.length} 个节点响应`
-                  : `${nodes.length} 个候选节点`
-              }}
-            </span>
-            <button @click="mapOpen = true">
-              <v-icon :icon="mdiEarth" size="16" />
-              查看地球
-            </button>
-          </div>
-        </template>
-      </CodePanel>
+      <section class="readout" :class="{ running }">
+        <v-progress-linear
+          v-if="running"
+          height="2"
+          color="primary"
+          :model-value="progress"
+        />
+        <div>
+          <small>测量状态</small><strong role="status">{{ status }}</strong>
+        </div>
+        <div>
+          <small>{{ running || result ? "响应节点" : "候选节点" }}</small
+          ><strong>{{
+            result?.replies ?? (running ? samples.length : nodes.length)
+          }}</strong>
+        </div>
+        <div>
+          <small>最短往返时间</small
+          ><strong>{{
+            samples.length ? samples[0].ms.toFixed(1) + " ms" : "—"
+          }}</strong>
+        </div>
+        <div>
+          <small>估算坐标</small
+          ><strong>{{
+            position
+              ? `${position.lat.toFixed(2)}°, ${position.lon.toFixed(2)}°`
+              : "—"
+          }}</strong>
+        </div>
+      </section>
       <div v-if="result" class="details">
         <div class="row">
           <label>
@@ -303,6 +361,28 @@ onUnmounted(() => {
       <p class="privacy">
         点击测量后，所选节点会看到你的出口 IP。估算结果仅保留在当前页面。
       </p>
+      <section class="integration">
+        <div>
+          <div class="eyebrow">JAVASCRIPT API</div>
+          <h2>在项目中使用</h2>
+          <p>安装 ping-locate，调用 locate() 获取参考城市、坐标和估算半径。</p>
+          <a href="/docs">查看调用文档 →</a>
+        </div>
+        <CodePanel :code="code" :label="tab"
+          ><template #label
+            ><div class="tabs">
+              <button
+                v-for="name in ['JavaScript', 'JSON']"
+                :key="name"
+                :aria-pressed="tab === name"
+                @click="tab = name"
+              >
+                {{ name }}
+              </button>
+            </div></template
+          ></CodePanel
+        >
+      </section>
       <div v-if="mapOpen" class="map" role="dialog" aria-label="交互地球">
         <Globe
           ref="globe"

@@ -2,6 +2,8 @@
 
 [在线体验](https://where.wuyuan.dev) · [ping-locate 接口](packages/ping-locate/README.md) · [版本下载](https://github.com/Sunwuyuan/ping-locate/releases)
 
+使用编程 Agent 时，可以[复制接入提示词](https://where.wuyuan.dev/agents)，也可以直接提供 [Markdown 指南](https://where.wuyuan.dev/agents.md) 和 [llms.txt 索引](https://where.wuyuan.dev/llms.txt)。
+
 输入 `npm install ping-locate` 安装。建议在用户点击时执行测量。完整示例见[调用文档](https://where.wuyuan.dev/docs)。
 
 ```js

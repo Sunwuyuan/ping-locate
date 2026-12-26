@@ -1,0 +1,12 @@
+# Ping Locate
+
+> Browser-side approximate location from network latency. No API key, IP geolocation service or GPS required. Only measure after user action.
+
+## Integration
+
+- [Agent guide](https://where.wuyuan.dev/agents.md): API contract, cancellation, failure cases and offline verification.
+- [Agent prompt](https://where.wuyuan.dev/agents): Copyable Chinese integration prompt.
+- [API reference](https://where.wuyuan.dev/docs): JavaScript, CommonJS and CDN examples.
+- [npm package](https://www.npmjs.com/package/ping-locate): Published releases.
+- [Type declarations](https://raw.githubusercontent.com/Sunwuyuan/ping-locate/main/packages/ping-locate/index.d.ts): TypeScript API.
+- [Repository](https://github.com/Sunwuyuan/ping-locate): Implementation and tests.
