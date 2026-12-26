@@ -1,7 +1,7 @@
 :root {
   --paper: #fafaf8;
   --ink: #141415;
-  --orange: #f35b22;
+  --orange: #f35820;
   --line: #e4e5e1;
   --muted: #6e6f6c;
   --mono: "JetBrains Mono Variable", monospace;
@@ -31,10 +31,10 @@ body,
 .v-application,
 .v-btn {
   font-family:
-    "Inter Variable", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
-  font-feature-settings:
-    "calt" 0,
-    "liga" 0;
+    "Inter Variable", "PingFang SC", "Noto Sans CJK SC", "Microsoft YaHei", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-kerning: normal;
 }
 .v-application {
   font-size: 16px;
@@ -81,12 +81,14 @@ footer {
 nav {
   height: 64px;
   justify-content: space-between;
-  font-size: 14px;
+  font-size: 13px;
+  line-height: 22px;
+  color: #484946;
   font-weight: 500;
 }
 .brand {
-  font-size: 21px;
-  font-weight: 600;
+  font: 600 19px/1.2 var(--mono);
+  color: var(--ink);
   gap: 9px;
   letter-spacing: -0.055em;
 }
@@ -98,7 +100,7 @@ nav {
   display: grid;
   align-items: center;
   height: 100%;
-  color: var(--muted);
+  color: inherit;
 }
 .links [aria-current] {
   box-shadow: inset 0 -2px var(--orange);
@@ -146,13 +148,9 @@ nav {
   padding-left: 16%;
   z-index: 1;
 }
-.intro h1 {
-  font-size: clamp(38px, 4.35vw, 56px);
-  line-height: 1.16;
-}
 .intro h1 b {
   display: inline-block;
-  font-weight: 600;
+  font-weight: inherit;
   animation: rise 0.42s both;
 }
 .intro h1 b:last-child {
@@ -297,6 +295,7 @@ nav {
 }
 .integration p {
   margin: 16px 0;
+  text-wrap: balance;
 }
 .integration code {
   font-size: 13px;
@@ -331,25 +330,28 @@ nav {
 }
 h1,
 h2 {
-  font-weight: 600;
-  line-height: 1.15;
+  font-weight: 500;
+  color: #000;
+  line-height: 1.1667;
 }
 h1 {
   font-size: clamp(32px, 4.4vw, 48px);
-  letter-spacing: -0.05em;
+  letter-spacing: -0.0625em;
 }
 h1 span {
   color: var(--orange);
 }
 h2 {
-  font-size: 30px;
+  font-size: clamp(28px, 3.2vw, 36px);
+  line-height: 1.2222;
   letter-spacing: -0.02em;
 }
 p {
-  color: #454542;
-  line-height: 1.75;
+  color: #484946;
+  line-height: 1.6;
 }
 .hero p {
+  line-height: 1.5;
   margin: 20px auto 28px;
 }
 .actions,
